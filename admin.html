@@ -389,17 +389,17 @@ async function loadOrders() {
 
             const select = document.createElement("select");
 
-            ["Pending", "Confirmed", "Delivered", "Cancelled"]
-                .forEach((status) => {
-                    const option = document.createElement("option");
-                    option.value = status;
-                    option.textContent = status;
-                    select.appendChild(option);
-                });
+            ["Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"]
+    .forEach((status) => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+    });
 
-            select.value = [
-                "Pending", "Confirmed", "Delivered", "Cancelled"
-            ].includes(order.status) ? order.status : "Pending";
+           select.value = [
+    "Pending", "Confirmed", "Shipped", "Delivered", "Cancelled"
+].includes(order.status) ? order.status : "Pending";
 
             const saveBtn = document.createElement("button");
             saveBtn.textContent = "SAVE STATUS";
