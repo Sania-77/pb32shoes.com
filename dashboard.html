@@ -131,6 +131,41 @@ button:hover {
 }
 
 
+.order-status {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+    background: #333;
+    color: #d4af62;
+}
+
+.status-pending {
+    background: #3b321c;
+    color: #f5c542;
+}
+
+.status-confirmed {
+    background: #183b2a;
+    color: #6ee7a0;
+}
+
+.status-shipped {
+    background: #18334b;
+    color: #70bfff;
+}
+
+.status-delivered {
+    background: #21452a;
+    color: #8ee99b;
+}
+
+.status-cancelled {
+    background: #482020;
+    color: #ff8585;
+}
+
 </style>
 </head>
 
@@ -230,26 +265,61 @@ async function loadMyOrders(user) {
             return timeB - timeA;
         });
 
-        orders.forEach(order => {
-            const card = document.createElement("div");
-            card.className = "customer-order-card";
+       
+orders.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "customer-order-card";
 
-            const details = [
-                ["Order ID", order.id],
-                ["Product", order.product],
-                ["Size", order.size],
-                ["Quantity", order.quantity],
-                ["Payment", order.payment],
-                ["Status", order.status || "Pending"]
-            ];
+    const orderDate = order.createdAt?.toDate
+        ? order.createdAt.toDate().toLocaleDateString("en-IN")
+        : "Not available";
 
-            details.forEach(([label, value]) => {
-                const line = document.createElement("p");
-                const strong = document.createElement("strong");
-                strong.textContent = label + ": ";
-                line.append(strong, document.createTextNode(String(value ?? "—")));
-                card.appendChild(line);
-            });
+    const details = [
+        ["Order ID", order.id],
+        ["Product", order.product],
+        ["Size", order.size],
+        ["Quantity", order.quantity],
+        ["Payment", order.payment],
+        ["Order Date", orderDate]
+    ];
+
+    details.forEach(([label, value]) => {
+        const line = document.createElement("p");
+        const strong = document.createElement("strong");
+
+        strong.textContent = label + ": ";
+        line.append(
+            strong,
+            document.createTextNode(String(value ?? "—"))
+        );
+
+        card.appendChild(line);
+    });
+
+    const status = order.status || "Pending";
+    const statusLine = document.createElement("p");
+    const statusLabel = document.createElement("strong");
+    const statusBadge = document.createElement("span");
+
+    statusLabel.textContent = "Order Status: ";
+    statusBadge.textContent = status;
+
+    const statusClasses = {
+        Pending: "status-pending",
+        Confirmed: "status-confirmed",
+        Shipped: "status-shipped",
+        Delivered: "status-delivered",
+        Cancelled: "status-cancelled"
+    };
+
+    statusBadge.className =
+        "order-status " + (statusClasses[status] || "status-pending");
+
+    statusLine.append(statusLabel, statusBadge);
+    card.appendChild(statusLine);
+
+    ordersList.appendChild(card);
+});
 
             ordersList.appendChild(card);
         });
