@@ -266,6 +266,7 @@ async function loadMyOrders(user) {
         });
 
        
+
 orders.forEach(order => {
     const card = document.createElement("div");
     card.className = "customer-order-card";
@@ -321,9 +322,6 @@ orders.forEach(order => {
     ordersList.appendChild(card);
 });
 
-            ordersList.appendChild(card);
-        });
-
     } catch (error) {
         console.error("Orders loading error:", error);
         ordersMessage.textContent =
@@ -358,4 +356,5 @@ document.getElementById("logoutBtn").addEventListener("click", async () => {
 </script>
 
 </body>
+    
 </html>
