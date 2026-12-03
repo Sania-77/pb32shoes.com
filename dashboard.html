@@ -265,6 +265,14 @@ async function loadMyOrders(user) {
             return timeB - timeA;
         });
 
+        const customerOrder = orders.find(
+    order => order.name && String(order.name).trim()
+);
+
+if (customerOrder) {
+    document.getElementById("customerName").textContent =
+        customerOrder.name;
+}
        const customerOrder = orders.find(
     order => order.name && String(order.name).trim()
 );
