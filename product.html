@@ -321,7 +321,7 @@ const products = [
 name: "Men's Running Shoes",
 category: "men",
 type: "sports",
-price: 1459,
+price:A 1459,
 image: "https://th.bing.com/th/id/OIP.-25DT6-n_ENbr3Uy5v2PtQHaJ4?w=142&h=190&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
 link: "product.html"
 },
@@ -490,7 +490,7 @@ function renderProducts() {
             <div class="price">
                 ₹${product.price.toLocaleString("en-IN")}
             </div>
-            <a href="shopnow.html">
+           <a href="shopnow.html?product=${encodeURIComponent(product.name)}&price=${product.price}">
    SHOP NOW
 </a>
         `;
