@@ -141,9 +141,15 @@ button:hover {
             <option>UK 11</option>
         </select>
 
-        <label>Quantity</label>
-        <input type="number" name="quantity" min="1" value="1" required>
+       <label>Quantity</label>
+<input type="number" name="quantity" id="quantity" min="1" value="1" required>
 
+<label>Unit Price</label>
+<input type="text" id="unitPrice" value="₹0" readonly>
+
+<label>Total Amount</label>
+<input type="text" id="totalAmount" value="₹0" readonly>
+        
         <label>Delivery Address</label>
         <textarea name="address" placeholder="House number, street, city, state, PIN code" required></textarea>
 
