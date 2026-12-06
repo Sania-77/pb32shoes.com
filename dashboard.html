@@ -283,14 +283,20 @@ orders.forEach(order => {
         ? order.createdAt.toDate().toLocaleDateString("en-IN")
         : "Not available";
 
-    const details = [
-        ["Order ID", order.id],
-        ["Product", order.product],
-        ["Size", order.size],
-        ["Quantity", order.quantity],
-        ["Payment", order.payment],
-        ["Order Date", orderDate]
-    ];
+   ]const details = [
+    ["Order ID", order.id],
+    ["Product", order.product],
+    ["Size", order.size],
+    ["Quantity", order.quantity],
+    ["Unit Price", order.price != null
+        ? "₹" + Number(order.price).toLocaleString("en-IN")
+        : "—"],
+    ["Total Amount", order.totalAmount != null
+        ? "₹" + Number(order.totalAmount).toLocaleString("en-IN")
+        : "—"],
+    ["Payment", order.payment],
+    ["Order Date", orderDate]
+];
 
     details.forEach(([label, value]) => {
         const line = document.createElement("p");
