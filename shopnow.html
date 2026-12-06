@@ -196,13 +196,35 @@ const firebaseConfig = {
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
-// Automatically fill product name from URL
+// Automatically fill product name and price from URL
 const params = new URLSearchParams(window.location.search);
+
 const product = params.get("product");
+const price = Number(params.get("price"));
 
 if (product) {
     document.getElementById("productName").value = product;
 }
+
+// Display Unit Price and Total Amount
+const quantityInput = document.getElementById("quantity");
+const unitPriceInput = document.getElementById("unitPrice");
+const totalAmountInput = document.getElementById("totalAmount");
+
+const unitPrice = Number.isFinite(price) && price > 0 ? price : 0;
+
+function updateTotalAmount() {
+    const quantity = Math.max(1, Number(quantityInput.value) || 1);
+
+    unitPriceInput.value = "₹" + unitPrice.toLocaleString("en-IN");
+
+    totalAmountInput.value =
+        "₹" + (unitPrice * quantity).toLocaleString("en-IN");
+}
+
+quantityInput.addEventListener("input", updateTotalAmount);
+
+updateTotalAmount();
 
 // Submit Order
 document.getElementById("orderForm").addEventListener("submit", async function(event) {
@@ -223,6 +245,8 @@ document.getElementById("orderForm").addEventListener("submit", async function(e
         product: formData.get("product").trim(),
         size: formData.get("size"),
         quantity: Number(formData.get("quantity")),
+        price: unitPrice,
+        totalAmount: unitPrice * Number(formData.get("quantity")),
         address: formData.get("address").trim(),
         payment: formData.get("payment"),
         instructions: formData.get("instructions").trim(),
