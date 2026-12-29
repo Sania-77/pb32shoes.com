@@ -84,6 +84,31 @@ nav .login-btn {
     border-radius: 25px;
 }
 
+    /* HAMBURGER MENU */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: #e5a900;
+    border: 1px solid #e5a900;
+    font-size: 27px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#mainNav {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+#guestLinks,
+#userLinks {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
 /* HERO SECTION */
 
 .hero {
@@ -419,18 +444,52 @@ nav .login-btn {
 
 @media(max-width: 600px) {
     header {
-        flex-direction: column;
-        padding: 20px 5%;
-    }
+    flex-direction: row;
+    justify-content: space-between;
+    position: relative;
+    padding: 16px 5%;
+}
 
-    nav {
-        justify-content: center;
-        gap: 14px;
-    }
+.menu-toggle {
+    display: block;
+}
 
-    nav a {
-        font-size: 10px;
-    }
+#mainNav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #080808;
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+    z-index: 1000;
+}
+
+#mainNav.active {
+    display: flex;
+}
+
+#mainNav > a {
+    font-size: 12px;
+    padding: 8px 0;
+}
+
+#guestLinks,
+#userLinks {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+}
+
+#guestLinks a,
+#userLinks a {
+    display: block;
+    text-align: center;
+}
 
     .hero {
         min-height: 520px;
@@ -487,22 +546,30 @@ nav .login-btn {
 <header>
     <div class="logo">PB32 <span>SHOES.</span></div>
 
-    <nav>
+    <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="mainNav">
         <a href="index.html">HOME</a>
         <a href="categories.html">CATEGORIES</a>
         <a href="product.html">COLLECTION</a>
         <a href="about.html">ABOUT</a>
         <a href="support.html">SUPPORT</a>
         <a href="contact.html">CONTACT</a>
-        <span id="guestLinks">
-    <a href="signup.html" class="signup-btn">SIGN UP ↗</a>
-    <a href="login.html" class="login-btn">LOGIN →</a>
-</span>
 
-<span id="userLinks" style="display:none;">
-    <a href="dashboard.html" class="signup-btn">MY ACCOUNT</a>
-    <a href="#" class="login-btn" id="logoutBtn">LOGOUT</a>
-</span>
+        <span id="guestLinks">
+            <a href="signup.html" class="signup-btn">SIGN UP ↗</a>
+            <a href="login.html" class="login-btn">LOGIN →</a>
+        </span>
+
+        <span id="userLinks" style="display:none;">
+            <a href="dashboard.html" class="signup-btn">MY ACCOUNT</a>
+            <a href="#" class="login-btn" id="logoutBtn">LOGOUT</a>
+        </span>
     </nav>
 </header>
 
@@ -691,7 +758,8 @@ import {
     onAuthStateChanged,
     signOut
 } from
-"https://www.gstatic.com/firebasejs/13.3.0/firebase-auth.js";
+"https://www.gstatic.com/f
+    irebasejs/13.3.0/firebase-auth.js";
 
 const firebaseConfig = {
     apiKey: "AIzaSyA9LFfkR_flA6Y2W3oKEtJSSKytgqty1zQ",
@@ -708,6 +776,24 @@ const auth = getAuth(app);
 const guestLinks = document.getElementById("guestLinks");
 const userLinks = document.getElementById("userLinks");
 const logoutBtn = document.getElementById("logoutBtn");
+
+        const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("active");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        mainNav.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
 
 onAuthStateChanged(auth, (user) => {
 
