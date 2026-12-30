@@ -60,6 +60,25 @@ nav a:hover {
     color: #e5a900;
 }
 
+    /* HAMBURGER MENU */
+
+.menu-toggle {
+    display: none;
+    background: transparent;
+    color: #e5a900;
+    border: 1px solid #e5a900;
+    font-size: 27px;
+    padding: 5px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+#mainNav {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+    
 .hero {
     background: linear-gradient(90deg, #080808, #333);
     color: white;
@@ -236,19 +255,39 @@ footer {
 }
 
 @media(max-width: 550px) {
-    header {
-        flex-direction: column;
-        text-align: center;
-    }
+  header {
+    flex-direction: row;
+    justify-content: space-between;
+    position: relative;
+    text-align: left;
+}
 
-    nav {
-        justify-content: center;
-        gap: 12px;
-    }
+.menu-toggle {
+    display: block;
+}
 
-    nav a {
-        font-size: 11px;
-    }
+#mainNav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #080808;
+    padding: 20px 7%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    z-index: 1000;
+}
+
+#mainNav.active {
+    display: flex;
+}
+
+#mainNav a {
+    font-size: 12px;
+    padding: 8px 0;
+}
 
     .products {
         grid-template-columns: 1fr;
@@ -265,18 +304,27 @@ footer {
 
 <body>
 
+
 <header>
     <div class="logo">PB32 <span>SHOES.</span></div>
 
-    <nav>
+    <button class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="mainNav">
         <a href="index.html">HOME</a>
         <a href="categories.html">CATEGORIES</a>
-        <a href="<a href="https://sania-77.github.io/pb32shoes.com/product.html">COLLECTION</a>">COLLECTION</a>
+        <a href="product.html">COLLECTION</a>
         <a href="about.html">ABOUT</a>
         <a href="support.html">SUPPORT</a>
         <a href="contact.html">CONTACT</a>
     </nav>
 </header>
+
 
 <section class="hero">
     <h1>OUR <span>COLLECTION.</span></h1>
@@ -517,7 +565,23 @@ document.getElementById("search")
     .addEventListener("input", renderProducts);
 
 renderProducts();
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
 
+menuToggle.addEventListener("click", () => {
+    const isOpen = mainNav.classList.toggle("active");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+    menuToggle.setAttribute("aria-expanded", isOpen);
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+        mainNav.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+    });
+});
 </script>
 
 </body>
